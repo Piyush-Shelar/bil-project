@@ -11,13 +11,13 @@ class PlacementPredictorApp:
         self.root.geometry("700x800")
         self.root.resizable(False, False)
 
-        # Set style
+       
         self.root.configure(bg='#f0f0f0')
 
-        # Load model and preprocessing objects
+       
         self.load_models()
 
-        # Create UI
+        
         self.create_widgets()
 
     def load_models(self):
@@ -29,7 +29,7 @@ class PlacementPredictorApp:
             self.feature_cols = pickle.load(open('feature_columns.pkl', 'rb'))
             print("✅ Models loaded successfully!")
 
-            # Store original categories for display
+           
             self.categories = {}
             for col, encoder in self.label_encoders.items():
                 self.categories[col] = list(encoder.classes_)
@@ -39,7 +39,7 @@ class PlacementPredictorApp:
             self.root.quit()
 
     def create_widgets(self):
-        # Title
+       
         title_frame = tk.Frame(self.root, bg='#2c3e50', height=80)
         title_frame.pack(fill=tk.X)
 
@@ -47,7 +47,7 @@ class PlacementPredictorApp:
                                font=("Arial", 20, "bold"), fg="white", bg='#2c3e50')
         title_label.pack(pady=20)
 
-        # Create main frame with scrollbar
+       
         main_canvas = tk.Canvas(self.root, bg='#f0f0f0')
         scrollbar = tk.Scrollbar(self.root, orient="vertical", command=main_canvas.yview)
         scrollable_frame = tk.Frame(main_canvas, bg='#f0f0f0')
@@ -63,7 +63,7 @@ class PlacementPredictorApp:
         main_canvas.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
 
-        # Input fields frame
+       
         input_frame = tk.Frame(scrollable_frame, bg='white', relief=tk.GROOVE, bd=2)
         input_frame.pack(padx=20, pady=20, fill=tk.BOTH, expand=True)
 
@@ -72,33 +72,33 @@ class PlacementPredictorApp:
 
         self.entries = {}
 
-        # Create input fields based on feature columns
+      
         for i, col in enumerate(self.feature_cols):
             frame = tk.Frame(input_frame, bg='white')
             frame.pack(fill=tk.X, padx=20, pady=5)
 
-            # Format column name for display
+           
             display_name = col.replace('_', ' ').title()
 
             tk.Label(frame, text=f"{display_name}:", font=("Arial", 11),
                      bg='white', width=20, anchor='w').pack(side=tk.LEFT)
 
-            # Create appropriate input widget
+            
             if col in self.categories:
-                # Categorical field - use Combobox
+               
                 self.entries[col] = ttk.Combobox(frame, values=self.categories[col],
                                                  font=("Arial", 11), width=25)
                 self.entries[col].pack(side=tk.LEFT, padx=5)
                 if self.categories[col]:
                     self.entries[col].set(self.categories[col][0])
             else:
-                # Numerical field - use Entry
+              
                 self.entries[col] = tk.Entry(frame, font=("Arial", 11), width=27, relief=tk.SUNKEN, bd=2)
                 self.entries[col].pack(side=tk.LEFT, padx=5)
-                # Insert default value
+                
                 self.entries[col].insert(0, "0")
 
-        # Buttons frame
+       
         button_frame = tk.Frame(scrollable_frame, bg='#f0f0f0')
         button_frame.pack(pady=20)
 
